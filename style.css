@@ -1,0 +1,105 @@
+body {
+    background: #000;
+    margin: 0;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+/* Countdown overlay */
+.countdown-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    text-align: center;
+}
+
+.count-text p {
+    font-size: 1.8rem;
+    color: #ff1e44;
+    margin-bottom: 10px;
+}
+
+.count-text h1 {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Name Strike Animation */
+.name-animation-container {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.name-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ff1e44;
+}
+
+.old-surname {
+    text-decoration: line-through;
+    opacity: 1;
+    animation: strikeOff 2s forwards;
+}
+
+.new-name {
+    opacity: 0;
+    animation: showNewName 2s forwards;
+    animation-delay: 2s;
+}
+
+@keyframes strikeOff {
+    from { opacity: 1; }
+    to { opacity: 0.2; }
+}
+
+@keyframes showNewName {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    width: 20px;
+    height: 20px;
+    background: red;
+    opacity: 0.7;
+    transform: rotate(45deg);
+    animation: floatHearts 6s linear infinite;
+}
+
+.heart:before, .heart:after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: red;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.heart:before { top: -10px; left: 0; }
+.heart:after { top: 0; left: -10px; }
+
+@keyframes floatHearts {
+    from { transform: translateY(0) rotate(45deg); opacity: .9; }
+    to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+}
+
+.main-content {
+    text-align: center;
+    margin-top: 200px;
+}
+
+.coming-soon {
+    font-size: 2rem;
+    color: #ff1e44;
+}
